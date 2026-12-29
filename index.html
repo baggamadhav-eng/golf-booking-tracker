@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Golf booking tracker</title>
-<meta name="claude:search" content="A shared golf booking tracker in white and blue. A dashboard shows bookings made and left for each month and quarter, a month and year calendar shows which card each date is booked on, and people log tee times against cards with weekly, monthly or quarterly limits. Also known as a tee time log, booking calendar or card benefit tracker.">
+<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Semi+Condensed:wght@600;700;800&family=Sofia+Sans:wght@400;500;600;700&display=swap">
 <style>
@@ -27,38 +27,32 @@ nav a[aria-current]{border-color:#fff;font-weight:700}
 .step{display:flex;align-items:center;gap:8px}.step h2{min-width:170px;text-align:center}.step button{width:44px;padding:0;font-size:22px;flex:none}.step button.t{width:auto;padding:0 14px;font-size:16px}
 .blue .step button{background:none;border-color:#ffffff80;color:#fff}
 .sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
-.pan{background:var(--deep);border-radius:14px;padding:16px}.pan h3{margin-bottom:10px}
-.fig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.fig .n{font-size:clamp(46px,9vw,76px);display:block;line-height:.95}
-.bar{display:flex;gap:2px;height:14px;margin:12px 0 10px}.bar b,.bar i{display:block;border-radius:4px}.bar b{background:var(--blue)}.bar i{background:var(--pale);border:1.5px solid #7fa6ee}
-.pan .bar b{background:#fff}.pan .bar i{background:none;border-color:#a9c4fa}
-.cols{display:grid;gap:36px;grid-template-columns:minmax(0,1fr)}@media(min-width:900px){.cols{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
-table{width:100%;border-collapse:collapse;margin-top:12px}th,td{text-align:left;padding:11px 6px;border-bottom:1px solid var(--line);vertical-align:middle;font-weight:400}
-thead th{font-weight:600;color:var(--soft);font-size:15px;vertical-align:bottom}td .n{font-size:26px;display:block}td small,.sub{color:var(--soft);font-size:14px;display:block}
-td.z .n{color:#8193b8}th strong{font-size:17px;overflow-wrap:anywhere}th:first-child{padding-left:0;width:46%}
-.q{border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}.q.now{border-color:var(--blue)}
-.mr{display:grid;grid-template-columns:44px minmax(0,1fr) 112px;gap:10px;align-items:center;width:100%;border:0;padding:4px 6px;text-align:left;color:var(--ink);font-weight:500}.mr .bar{margin:0;height:12px}.mr[aria-pressed=true]{background:var(--pale)}.mr span:last-child{text-align:right;font-size:15px}
-.key{display:flex;gap:16px;font-size:15px;color:var(--soft)}.key span{display:flex;gap:6px;align-items:center}.key .bar{width:22px;margin:0;height:12px;align-items:stretch}.key .bar>*{flex:1}
-.note{color:var(--soft);font-size:15px;margin-top:12px}
-.calw{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}@media(min-width:900px){.calw.m{grid-template-columns:minmax(0,1fr) 320px}}
+.qb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}.qb button{background:none;border-color:#ffffff80;color:#fff;padding:7px 2px;font-size:20px;line-height:1.15}.qb button:hover{background:var(--deep)}.qb small{display:block;font-size:13px;font-weight:500}.qb button[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--blue)}.pan p{opacity:.9;margin:-6px 0 12px}
+.pan{background:var(--deep);border-radius:14px;padding:16px}.pan h3{margin-bottom:12px}
+.fig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}.fig .n{font-size:clamp(46px,9vw,72px);display:block;line-height:.95;margin-bottom:4px}
+
+table{width:100%;border-collapse:collapse}th,td{padding:0;border-bottom:1px solid var(--line);text-align:left;font-weight:400}th+th,td{width:76px;text-align:center}thead th{padding-bottom:10px;vertical-align:bottom;font-weight:600;color:var(--soft)}thead h2{color:var(--ink)}
+.go2{display:block;width:100%;border:0;border-radius:6px;padding:12px 0;text-align:left;color:var(--ink);font-weight:500}td .n{font-size:32px}td.l .n{color:var(--blue)}td.zero .n{color:#8193b8}.sub{color:var(--soft);font-size:14px;display:block;font-weight:400}
+#allC{width:100%;margin-top:16px}#allC::after{content:"";display:inline-block;width:9px;height:9px;border:solid;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin:0 0 4px 10px}#allC[aria-expanded=true]::after{transform:rotate(225deg);margin-bottom:-1px}
+.note a{color:var(--blue);font-weight:600}.note{color:var(--soft);font-size:15px;margin-top:12px}
 .seg{display:flex}.seg button{border-radius:0}.seg button:first-child{border-radius:10px 0 0 10px}.seg button:last-child{border-radius:0 10px 10px 0;border-left:0}.seg button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
 .flt{width:auto;max-width:230px}
 .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line);margin-top:4px}
 .wd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;color:var(--soft);font-weight:600;font-size:15px;margin-top:18px}
-.d{border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;min-height:104px;padding:5px;color:var(--ink);font-weight:500;text-align:left;display:flex;flex-direction:column;gap:4px;align-items:stretch}
-.d.out{color:#8193b8;background:#f8faff}.d .dn{width:28px;height:28px;line-height:28px;text-align:center;border-radius:50%}
-.d.tod .dn{border:2px solid var(--blue);line-height:24px;font-weight:700}.d[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--blue)}.d:focus-visible{outline-offset:-3px}
+.d{position:relative;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:124px;padding:36px 5px 5px;display:flex;flex-direction:column;gap:4px}
+.dn{display:flex;align-items:flex-start;position:absolute;inset:0;border:0;border-radius:0;background:none;padding:5px;min-height:0;color:inherit;font-weight:500;text-align:left}.dn:hover{background:#0a4bd112}.dn:focus-visible{outline-offset:-3px}.dn span{display:block;width:28px;height:28px;line-height:28px;text-align:center;border-radius:50%}
+.d.out{color:#6f83ab;background:#f8faff}.d.tod .dn span{background:var(--blue);color:#fff;font-weight:700}
 .d.full{background:repeating-linear-gradient(135deg,#fff 0 6px,var(--pale) 6px 12px)}
-.chip{background:var(--blue);color:#fff;border-radius:6px;padding:3px 6px;font:600 14px/1.2 "Sofia Sans Semi Condensed","Arial Narrow",sans-serif;overflow-wrap:anywhere}.chip em{font-style:normal;font-weight:600;display:block;opacity:.92}.chip.old{background:var(--pale);color:var(--ink)}
-.more{font-size:13px;font-weight:600}
+.chip{position:relative;display:block;width:100%;min-height:0;border:1.5px solid var(--blue);background:#fff;color:var(--ink);border-radius:7px;padding:0;overflow:hidden;font:700 15px/1.15 "Sofia Sans Semi Condensed","Arial Narrow",sans-serif;text-align:left;overflow-wrap:anywhere;hyphens:auto}.chip:hover{border-color:var(--deep)}
+.chip b,.chip em{display:block;padding:4px 7px;font-style:normal}.chip b{background:var(--blue);color:#fff}.chip em{font-weight:600}.chip.old{border-color:#a9bfec}.chip.old b{background:#c9d9f9;color:var(--ink)}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;margin:16px 0 20px}dt{color:var(--soft)}dd{margin:0;font-weight:600;overflow-wrap:anywhere}
 .year{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));margin-top:18px}
 .ym{display:block;text-align:left;color:var(--ink);font-weight:500;padding:14px;border-radius:14px}
 .mini{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;font-size:13px;line-height:26px;margin:8px 0}.mini .on{background:var(--blue);color:#fff;border-radius:6px;font-weight:700}
 .ym p{font-size:15px;color:var(--soft)}
-.side{background:var(--pale);border-radius:14px;padding:18px;margin-top:18px;align-self:start}.side h3+p{margin-top:6px}.side h4{margin:18px 0 6px;font-size:16px}
-.use{display:flex;justify-content:space-between;gap:10px;width:100%;margin-top:6px;text-align:left;border-color:transparent;color:var(--ink);align-items:center}.use span:last-child{color:var(--blue);white-space:nowrap}
 .bk{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.bk .day{text-align:center;font-size:14px}.bk .n{font-size:30px;display:block}
 .bk strong{font-size:18px;overflow-wrap:anywhere}.bk p{color:var(--soft);overflow-wrap:anywhere}.off strong,.off .n{text-decoration:line-through;color:var(--soft)}
-.side .no{font-size:15px;margin-top:6px}.side .bk{grid-template-columns:minmax(0,1fr) auto}.mon{margin-top:26px}
+.mon{margin-top:26px}
 .cl{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));margin-top:18px}.cl .c{border:1.5px solid var(--line);border-radius:14px;padding:14px 16px}.cl .c>div{display:flex;justify-content:space-between;align-items:center;gap:12px}.cl .c>div>span>*{display:block}.cl .sub strong{color:var(--blue)}.cl .sw{border-top:1px solid var(--line);margin-top:12px;padding-top:10px;min-height:44px;font-weight:500}
 .empty{background:var(--pale);border-radius:14px;padding:32px 22px;max-width:640px}.empty p{margin:8px 0 16px}
 #status{background:var(--ink);color:#fff;padding:10px max(4vw,16px);font-weight:500}
@@ -71,7 +65,7 @@ input[role=switch]:checked{background:var(--blue);border-color:var(--blue)}input
 .cl .gap{border:0;margin:0;padding-top:4px}.gap select{width:130px}.box{display:grid;gap:14px}.hint{color:var(--soft)}.warn,.err,.del{color:var(--red);font-weight:600}.err:empty,.hint:empty{display:none}
 #toast{position:fixed;left:16px;right:16px;bottom:16px;margin:auto;max-width:420px;background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:5;min-height:56px}
 @media(max-width:600px){h1{font-size:27px}.band{padding-inline:12px}.pan{padding:14px 12px}.step h2{min-width:0;flex:1;font-size:25px}.step{width:100%}
-.d{min-height:74px;padding:3px 2px;gap:3px}.d .dn{margin:auto;margin-bottom:0;margin-top:0}.chip{padding:3px 1px;font-size:min(13px,3.25vw);line-height:1.1;text-align:center;border-radius:4px}th,td{padding-inline:4px}.mr{grid-template-columns:38px minmax(0,1fr) 108px;padding-inline:4px}}
+.d{min-height:88px;padding:32px 1px 2px;gap:2px}.dn{padding:3px;display:flex;align-items:flex-start;justify-content:center}.dn span{margin:0}.chip{font-size:min(13px,3.3vw);line-height:1.1;text-align:center;border-radius:5px;border-width:1px}.chip b,.chip em{padding:4px 1px}.chip em{font-size:min(12.5px,3.1vw);padding-inline:0;letter-spacing:-.01em}}
 </style></head><body>
 <header class="blue band"><div class="in"><div class="row sp"><h1>Golf bookings</h1><button class="go" id="addB" hidden>Add booking</button></div>
 <nav aria-label="Views"><a href="#dashboard">Dashboard</a><a href="#calendar">Calendar</a><a href="#bookings">Bookings</a><a href="#cards">Cards</a></nav></div></header>
@@ -79,21 +73,21 @@ input[role=switch]:checked{background:var(--blue);border-color:var(--blue)}input
 <main>
 <section id="vEmpty" class="band"><div class="in"><div class="empty"><h2 id="emptyT">Loading your bookings…</h2><p id="emptyP"></p><button class="go" id="firstC" hidden>Add your first card</button></div></div></section>
 <section id="vDash" hidden>
- <div class="blue band"><div class="in"><div class="step"><button id="mPrev" aria-label="Previous month">‹</button><h2 id="mName" aria-live="polite"></h2><button id="mNext" aria-label="Next month">›</button><button class="t" id="mNow">Today</button></div><div class="sum" id="sum"></div></div></div>
- <div class="band"><div class="in cols"><div><h2>Card by card</h2><table><thead id="tH"></thead><tbody id="tB"></tbody></table><p class="note">“Left” is how many more you can still book in that period. Cards with only 1 active booking go by their days between games. A card with a quarterly limit can be used in any month of the quarter, so don’t add the months together.</p></div>
- <div><div class="row sp"><h2>Each month and quarter</h2><div class="key"><span><span class="bar"><b></b></span>Made</span><span><span class="bar"><i></i></span>Left</span></div></div><div id="qs"></div><p class="row" style="margin-top:12px"><button id="qPrev">Earlier</button><button id="qNext">Later</button></p></div></div></div>
+ <div class="blue band"><div class="in"><div class="step"><button id="mPrev" aria-label="Previous month">‹</button><h2 id="mName" aria-live="polite"></h2><button id="mNext" aria-label="Next month">›</button><button class="t" id="mNow">Today</button></div><div class="qb" id="qb" role="group" aria-label="Quarter"></div><div class="sum" id="sum"></div></div></div>
+ <div class="band"><div class="in"><table><thead><tr><th scope="col"><h2>Cards</h2></th><th scope="col">Made</th><th scope="col">Left</th></tr></thead><tbody id="cg"></tbody></table><button id="allC" aria-controls="cg" hidden></button></div></div>
 </section>
 <section id="vCal" class="band" hidden><div class="in">
  <div class="row sp"><div class="step"><button id="cPrev" aria-label="Previous">‹</button><h2 id="cTitle" aria-live="polite"></h2><button id="cNext" aria-label="Next">›</button><button class="t" id="cNow">Today</button></div><div class="row"><select class="flt" id="fCal" aria-label="Show in calendar"></select><div class="seg"><button id="sM">Month</button><button id="sY">Year</button></div></div></div>
  <p class="note" id="calNote" hidden></p>
- <div class="calw m" id="calw"><div id="cal"></div><aside class="side" id="side" aria-live="polite"></aside></div></div></section>
+ <div id="cal"></div><p class="note" id="calTip">The card is in blue, with the course below it. Tap a date to book a game, or tap a booking to see its details.</p></div></section>
 <section id="vBook" class="band" hidden><div class="in"><div class="row sp"><div class="seg"><button id="tUp">Upcoming</button><button id="tPast">Past</button></div><select class="flt" id="fList" aria-label="Show bookings for"></select></div><div id="list"></div><p><button id="more" hidden style="margin-top:16px">Show more</button></p></div></section>
 <section id="vCards" class="band" hidden><div class="in"><div class="row sp"><h2>Your cards</h2><button class="go" id="addC">Add card</button></div><div class="cl" id="cl"></div></div></section>
 </main>
 <dialog id="dB" aria-labelledby="dBt"><h2 id="dBt">Add booking</h2><form id="fB" novalidate>
  <div class="two"><label>Date of play<input type="date" id="bDate"></label><label>Tee time (optional)<input type="time" id="bTime"></label></div>
  <label>Card<select id="bCard"></select></label>
- <label>Golf course<input id="bCourse" maxlength="100" list="courses" autocomplete="off"></label><datalist id="courses"></datalist>
+ <label>Golf course<select id="bCourse"></select></label>
+ <label id="otherL" hidden>Course name<input id="bOther" maxlength="100" autocomplete="off"></label>
  <div class="two"><label>Who is playing<input id="bWho" maxlength="80" list="people" autocomplete="off"></label><datalist id="people"></datalist><label>Counts as<select id="bUses"><option value="1">1 booking</option><option value="2">2 bookings</option><option value="3">3 bookings</option><option value="4">4 bookings</option></select></label></div>
  <label>Notes (optional)<input id="bNotes" maxlength="300" autocomplete="off"></label>
  <label class="ck"><input type="checkbox" id="bOff">This booking was cancelled</label>
@@ -114,6 +108,12 @@ input[role=switch]:checked{background:var(--blue);border-color:var(--blue)}input
  <div class="row"><button class="go" id="cSave">Save card</button><button type="button" id="cClose">Close</button><button type="button" class="del" id="cDel">Delete</button></div>
 </form></dialog>
 <div id="toast" role="status" hidden><span id="tMsg"></span><button id="undo">Undo</button></div>
+<dialog id="dD" aria-labelledby="dDt"><h2 id="dDt"></h2><dl id="dDl"></dl><div class="row"><button class="go" id="dEdit">Edit</button><button id="dMore">Add another</button><button id="dClose">Close</button></div></dialog>
+<script src="config.js"></script>
+<script src="vendor/firebase-app-compat.js"></script>
+<script src="vendor/firebase-auth-compat.js"></script>
+<script src="vendor/firebase-firestore-compat.js"></script>
+<script src="cloud.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),P=n=>String(n).padStart(2,'0');
@@ -131,8 +131,8 @@ const KEYS=['week','month','quarter'];
 
 const M=s=>s.slice(0,8)+'01',addM=(s,n)=>month(+s.slice(0,4),+s.slice(5,7)-1+n),Q=s=>{const m=+s.slice(5,7)-1;return month(+s.slice(0,4),m-m%3)};
 const VIEWS={dashboard:'vDash',calendar:'vCal',bookings:'vBook',cards:'vCards'};
-let cards=[],books=[],by={},db=null,canWrite=true,gotC=false,gotB=false,ed={type:null,id:null},late=false,dead='';
-let dash=M(today()),q0=Q(today()),calM=M(today()),sel=today(),mode='m',flt='',when='up',shown=40,view='dashboard';
+const OTHER='__other';let courses=[],cards=[],books=[],by={},db=null,canWrite=true,gotC=false,gotB=false,ed={type:null,id:null},late=false,dead='';
+let dash=M(today()),allC=false,calM=M(today()),mode='m',flt='',when='up',shown=40,view='dashboard';
 const lim=(c,k)=>Number.isFinite(c[k])?c[k]:null,limits=c=>num(c,'maxActive')?[]:KEYS.filter(k=>lim(c,k)!==null);
 const uses=b=>b.cancelled&&!b.stillCounts?0:(Number(b.uses)||1),made=(c,a,b,skip)=>(by[c.id]||[]).reduce((n,x)=>x.date>=a&&x.date<b&&x.id!==skip?n+uses(x):n,0);
 const nm=c=>c?c.name+(c.holder?' · '+c.holder:''):'Deleted card',card=id=>cards.find(c=>c.id===id);
@@ -162,40 +162,39 @@ function room(c,a,b){const ks=limits(c);if(!ks.length&&!num(c,'gapDays'))return 
   s=[...ks.filter(k=>rem[id(k)]<=0).map(k=>r[k][1]),...(g&&x?[add(s,g)]:[])].sort().pop()}
  return n}
 const total=(a,b)=>cards.reduce((o,c)=>{const l=room(c,a,b);o.made+=made(c,a,b);if(l===null)o.free=true;else o.left+=l;return o},{made:0,left:0});
-const bar=(m,l)=>m+l?`<div class="bar" aria-hidden="true">${m?`<b style="flex:${m}"></b>`:''}${l?`<i style="flex:${l}"></i>`:''}</div>`:'<div class="bar"></div>';
-const mName=(s,o={month:'long',year:'numeric'})=>f(s,o),sh=s=>f(s,{month:'short'}),qName=s=>sh(s)+' to '+sh(addM(s,2))+' '+s.slice(0,4);
+const mName=(s,o={month:'long',year:'numeric'})=>f(s,o),sh=s=>f(s,{month:'short'}),qNo=s=>'Q'+Math.ceil(+s.slice(5,7)/3),qSpan=s=>sh(s)+' to '+sh(addM(s,2));
 const pl=n=>n+(n===1?' booking':' bookings'),hit=b=>!flt||(flt[0]==='c'?b.cardId===flt.slice(2):(card(b.cardId)?.holder||'')===flt.slice(2));
 const live=b=>!b.cancelled||b.stillCounts,key=b=>b.date+(b.time||'99'),order=(x,y)=>key(x)<key(y)?-1:1;
 
 function status(){const m=dead||(late?"Can't reach the saved data yet. What you see may be out of date.":'');$('status').textContent=m;$('status').hidden=!m}
-function drawDash(){
- const t=today(),q=Q(dash),span=[[dash,addM(dash,1),mName(dash,{month:'long'})],[q,addM(q,3),qName(q)]];$('mName').textContent=mName(dash);
- $('sum').innerHTML=span.map(([a,b,n])=>{const x=total(a,b),days=Math.round((D(b)-D(t))/864e5),end=b<=t?'Ended':a>t?'Starts '+dm(a):days===1?'Last day':days+' days to go';
-  return`<div class="pan"><h3>${esc(n)}</h3><div class="fig"><div><span class="n">${x.made}</span>made</div><div><span class="n">${x.left}${x.free?'+':''}</span>left</div></div>${bar(x.made,x.left)}<p>${end}</p></div>`}).join('');
- const cell=(c,a,b)=>{const l=room(c,a,b),m=made(c,a,b);return`<td class="${l===0?'z':''}"><span class="n">${l===null?'–':l}</span><small>${l===null?(num(c,'maxActive')?'':'No limit, '):''}${m} made</small></td>`};
- $('tH').innerHTML=`<tr><th scope="col">Card</th><th scope="col">Left in ${esc(sh(dash))}</th><th scope="col">Left in ${esc(sh(q)+' to '+sh(addM(q,2)))}</th></tr>`;
- $('tB').innerHTML=cards.map(c=>`<tr><th scope="row"><strong>${esc(c.name)}</strong><span class="sub">${esc([c.holder,rules(c)].filter(Boolean).join(' · '))}</span>${!limits(c).includes('week')?'':`<span class="sub">${leftOn(c,t)} left this week</span>`}</th>${cell(c,dash,addM(dash,1))}${cell(c,q,addM(q,3))}</tr>`).join('');
- const txt=(x,b)=>b<=t?`${x.made} made`:`${x.made} made, ${x.left}${x.free?'+':''} left`;
- $('qs').innerHTML=[0,3,6,9].map(n=>{const a=addM(q0,n),b=addM(a,3),x=total(a,b);
-  return`<div class="q ${a<=t&&t<b?'now':''}"><div class="row sp"><h3>${esc(qName(a))}</h3><strong>${txt(x,b)}</strong></div>${bar(x.made,x.left)}${[0,1,2].map(i=>{const m=addM(a,i),e=addM(m,1),y=total(m,e);return`<button class="mr" data-dash="${m}" aria-pressed="${m===dash}" aria-label="${esc(mName(m)+': '+txt(y,e))}"><span>${esc(sh(m))}</span>${bar(y.made,y.left)}<span>${txt(y,e)}</span></button>`}).join('')}</div>`}).join('')}
+/* Each card counts over the period its own limit covers: its quarter, otherwise the chosen month. */
+const FEW=4;function drawDash(){
+ const t=today(),q=Q(dash),y=dash.slice(0,4),span=[[dash,addM(dash,1),mName(dash,{month:'long'}),y],[q,addM(q,3),qNo(q),qSpan(q)+' '+y]];
+ $('qb').innerHTML=[0,3,6,9].map(m=>month(+y,m)).map(x=>`<button data-q="${x}" aria-pressed="${x===q}" aria-label="${esc(qNo(x)+' '+y+', '+qSpan(x))}">${qNo(x)}<small>${esc(sh(x)+'–'+sh(addM(x,2)))}</small></button>`).join('');$('mName').textContent=mName(dash);
+ $('sum').innerHTML=span.map(([a,b,n,u])=>{const x=total(a,b);return`<div class="pan"><h3>${esc(n)}</h3><p>${esc(u)}</p><div class="fig"><div><span class="n">${x.made}</span>made</div><div><span class="n">${x.left}${x.free?'+':''}</span>left</div></div></div>`}).join('');
+ $('cg').innerHTML=(allC?cards:cards.slice(0,FEW)).map(c=>{const Q_=limits(c).includes('quarter'),[a,b]=Q_?ranges(c,dash).quarter:[dash,addM(dash,1)],l=room(c,a,b),per=Q_?(a===q?qNo(a):sh(a)+' to '+sh(add(b,-1))):mName(dash,{month:'long'});
+  return`<tr><th scope="row"><button class="go2" data-goto="${esc(c.id)}"><h3>${esc(c.name)}</h3><span class="sub">${esc([c.holder,per].filter(Boolean).join(' · '))}</span></button></th><td><span class="n">${made(c,a,b)}</span></td><td class="l ${l===0?'zero':''}"><span class="n">${l===null?'–':l}</span></td></tr>`}).join('');
+ $('allC').hidden=cards.length<=FEW;$('allC').setAttribute('aria-expanded',allC);$('allC').textContent=allC?'Show fewer cards':`Show all ${cards.length} cards`}
 const gridStart=m=>add(m,-((D(m).getUTCDay()+6)%7));
 function drawCal(){
  const t=today(),shownB=books.filter(b=>live(b)&&hit(b)).sort(order),on={},one=flt[0]==='c'?card(flt.slice(2)):null;for(const b of shownB)(on[b.date]??=[]).push(b);
- $('sM').setAttribute('aria-pressed',mode==='m');$('sY').setAttribute('aria-pressed',mode==='y');$('calw').className='calw '+mode;$('side').hidden=mode==='y';
+ $('sM').setAttribute('aria-pressed',mode==='m');$('sY').setAttribute('aria-pressed',mode==='y');$('calTip').hidden=mode==='y'||!canWrite;
  $('calNote').hidden=!(one&&rules(one)&&mode==='m');$('calNote').textContent=one?`Striped dates can’t be booked on ${nm(one)}.${held(one)?` It has an active booking on ${dm(held(one).date)}, so it opens again once that game is played.`:''}`:'';
  const wd=[0,1,2,3,4,5,6].map(i=>add('2024-01-01',i));
  if(mode==='y'){const y=calM.slice(0,4);$('cTitle').textContent=y;
   $('cal').innerHTML='<div class="year">'+Array.from({length:12},(_,i)=>{const m=month(+y,i),e=addM(m,1),l=shownB.filter(b=>b.date>=m&&b.date<e),pad=(D(m).getUTCDay()+6)%7,n=(D(e)-D(m))/864e5;
-   return`<button class="ym" data-month="${m}" aria-label="${esc(mName(m)+', '+pl(l.length))}"><h3>${esc(mName(m,{month:'long'}))}</h3><div class="mini">${'<span></span>'.repeat(pad)}${Array.from({length:n},(_,d)=>`<span class="${on[add(m,d)]?'on':''}">${d+1}</span>`).join('')}</div>${l.slice(0,4).map(b=>`<p><strong>${+b.date.slice(8)}</strong> ${esc(nm(card(b.cardId)))}</p>`).join('')}${l.length>4?`<p>${l.length-4} more</p>`:''}</button>`}).join('')+'</div>';return}
+   return`<button class="ym" data-month="${m}" aria-label="${esc(mName(m)+', '+pl(l.length))}"><h3>${esc(mName(m,{month:'long'}))}</h3><div class="mini">${'<span></span>'.repeat(pad)}${Array.from({length:n},(_,d)=>`<span class="${on[add(m,d)]?'on':''}">${d+1}</span>`).join('')}</div>${l.slice(0,4).map(b=>`<p><strong>${+b.date.slice(8)}</strong> ${esc(nm(card(b.cardId))+', '+b.course)}</p>`).join('')}${l.length>4?`<p>${l.length-4} more</p>`:''}</button>`}).join('')+'</div>';return}
  $('cTitle').textContent=mName(calM);const s=gridStart(calM),e=addM(calM,1),n=Math.ceil((D(e)-D(s))/6048e5)*7;
  $('cal').innerHTML=`<div class="wd" aria-hidden="true">${wd.map(d=>`<span>${esc(f(d,{weekday:'short'}))}</span>`).join('')}</div><div class="grid">`+Array.from({length:n},(_,i)=>{const d=add(s,i),l=on[d]||[],full=one&&d>=t&&leftOn(one,d)===0;
-  return`<button class="d ${d<calM||d>=e?'out':''} ${d===t?'tod':''} ${full&&!l.length?'full':''}" data-day="${d}" aria-pressed="${d===sel}" aria-label="${esc(f(d,{weekday:'long',day:'numeric',month:'long'})+(l.length?', booked on '+l.map(b=>nm(card(b.cardId))).join(', '):full?', not available on this card':''))}"><span class="dn">${+d.slice(8)}</span>${l.slice(0,3).map(b=>{const c=card(b.cardId);return`<span class="chip ${d<t?'old':''}">${esc(c?c.name:'Deleted card')}${c?.holder?`<em>${esc(c.holder)}</em>`:''}</span>`}).join('')}${l.length>3?`<span class="more">+${l.length-3}</span>`:''}</button>`}).join('')+'</div>';
- drawSide()}
+  return`<div class="d ${d<calM||d>=e?'out':''} ${d===t?'tod':''} ${full&&!l.length?'full':''}"><button class="dn" data-day="${d}" ${canWrite?'':'disabled'} aria-label="${esc('Book '+f(d,{weekday:'long',day:'numeric',month:'long'})+(full?', not available on this card':''))}"><span>${+d.slice(8)}</span></button>${l.map(b=>{const c=card(b.cardId);return`<button class="chip ${d<t?'old':''}" lang="en" data-info="${esc(b.id)}"><b>${esc(c?c.name+(c.holder?' '+c.holder:''):'Deleted card')}</b><em>${esc(brief(b.course))}</em></button>`}).join('')}</div>`}).join('')+'</div>'}
+/* Details of one booking; stays in step while open. */
+/* Calendar cells are narrow, so drop endings such as Golf Club. */
+const brief=n=>String(n||'').replace(/\s+golf\s+(club|course|county|country|resort|links)\b.*$/i,'')||String(n||'');
+let info=null;function drawInfo(){const b=books.find(b=>b.id===info);if(!b){info=null;$('dD').close();return}
+ $('dDt').textContent=b.course;$('dEdit').hidden=$('dMore').hidden=!canWrite;
+ $('dDl').innerHTML=[['Date',f(b.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'})],['Tee time',b.time||'Not set'],['Card',nm(card(b.cardId))],['Playing',b.player||'Not set'],['Counts as',pl(Number(b.uses)||1)],b.cancelled&&['Status',b.stillCounts?'Cancelled, still counted':'Cancelled, not counted'],b.notes&&['Notes',b.notes]].filter(Boolean).map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}
 const row=(b,day)=>{const c=card(b.cardId),bits=[nm(c),b.time,b.player,Number(b.uses)>1?'counts as '+b.uses:'',b.cancelled?(b.stillCounts?'cancelled, still counted':'cancelled, not counted'):'',b.notes].filter(Boolean);
- return`<div class="bk ${b.cancelled?'off':''}">${day?`<div class="day">${esc(f(b.date,{weekday:'short'}))}<span class="n">${+b.date.slice(8)}</span></div>`:''}<div><strong>${esc(b.course)}</strong><p>${esc(bits.join(' · '))}</p></div>${canWrite?`<button data-book="${esc(b.id)}" aria-label="Edit booking at ${esc(b.course)}">Edit</button>`:''}</div>`};
-function drawSide(){const l=books.filter(b=>b.date===sel).sort(order),past=sel<today(),free=cards.map(c=>{const x=check(c,sel);return[c,x.n,x.why]}),yes=free.filter(x=>x[1]!==0),no=free.filter(x=>x[1]===0);
- $('side').innerHTML=`<h3>${esc(f(sel,{weekday:'long',day:'numeric',month:'long'}))}</h3>${l.length?l.map(b=>row(b)).join(''):'<p>No bookings on this day.</p>'}`+(past?(canWrite?`<p style="margin-top:14px"><button data-use="">Add a past booking</button></p>`:''):
-  `<h4>${yes.length?(canWrite?'Tap a card to book this day':'Cards with a booking left'):'No card can be booked for this day'}</h4>${yes.map(([c,n])=>`<button class="use" data-use="${esc(c.id)}" ${canWrite?'':'disabled'}><span>${esc(nm(c))}</span><span>${n===null?(rules(c)?'Available':'No limit'):n+' left'}</span></button>`).join('')}${no.length?`<h4>Not available</h4>${no.map(x=>`<p class="no"><strong>${esc(nm(x[0]))}</strong> ${esc(x[2])}</p>`).join('')}`:''}`)}
+ return`<div class="bk ${b.cancelled?'off':''}">${day?`<div class="day">${esc(f(b.date,{weekday:'short'}))}<span class="n">${+b.date.slice(8)}</span>${day==='m'?esc(sh(b.date)):''}</div>`:''}<div><strong>${esc(b.course)}</strong><p>${esc(bits.join(' · '))}</p></div>${canWrite?`<button data-book="${esc(b.id)}" aria-label="Edit booking at ${esc(b.course)}">Edit</button>`:''}</div>`};
 function drawList(){const t=today();$('tUp').setAttribute('aria-pressed',when==='up');$('tPast').setAttribute('aria-pressed',when!=='up');
  const a=books.filter(b=>hit(b)&&(when==='up'?b.date>=t:b.date<t)).sort(order);if(when!=='up')a.reverse();$('more').hidden=a.length<=shown;let m='';
  $('list').innerHTML=a.slice(0,shown).map(b=>{const x=mName(b.date);return(x!==m?`<h3 class="mon">${esc(m=x)}</h3>`:'')+row(b,true)}).join('')||`<p class="note">${flt?'No bookings match this filter.':when==='up'?'No upcoming bookings.'+(canWrite?' Use Add booking to log your next game.':''):'No past bookings yet.'}</p>`}
@@ -206,44 +205,50 @@ function setOpts(e,h,v){if(e._h!==h){e.innerHTML=h;e._h=h}e.value=v;}
 function filters(){const p=[...new Set(cards.map(c=>c.holder).filter(Boolean))],o=(v,t)=>`<option value="${esc(v)}">${esc(t)}</option>`;
  if(flt&&!(flt[0]==='c'?card(flt.slice(2)):p.includes(flt.slice(2))))flt='';
  const h='<option value="">All cards</option>'+(p.length?`<optgroup label="Person">${p.map(x=>o('h:'+x,x)).join('')}</optgroup>`:'')+`<optgroup label="Card">${cards.map(c=>o('c:'+c.id,nm(c))).join('')}</optgroup>`;setOpts($('fCal'),h,flt);setOpts($('fList'),h,flt);
- const dl=(id,k)=>{$(id).innerHTML=[...new Set(books.map(b=>b[k]).filter(Boolean))].map(v=>`<option value="${esc(v)}">`).join('')};dl('courses','course');dl('people','player')}
+ const dl=(id,k)=>{$(id).innerHTML=[...new Set(books.map(b=>b[k]).filter(Boolean))].map(v=>`<option value="${esc(v)}">`).join('')};courseOptions();dl('people','player')}
+/* The saved course list, any course already used in a booking, and the one being edited. */
+function courseOptions(v=$('bCourse').value){const m=new Map();for(const n of [...courses,...books.map(b=>b.course),v===OTHER?'':v])if(n&&!m.has(n.toLowerCase()))m.set(n.toLowerCase(),n);
+ const cur=m.get(String(v||'').toLowerCase())||v||'';setOpts($('bCourse'),'<option value="">Choose a course</option>'+[...m.values()].sort((a,b)=>a.localeCompare(b)).map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('')+`<option value="${OTHER}">Other course…</option>`,cur);otherBox()}
+function otherBox(){$('otherL').hidden=$('bCourse').value!==OTHER}
+const courseVal=()=>($('bCourse').value===OTHER?$('bOther'):$('bCourse')).value.trim();
 /* Each choice says how many bookings that card has left for the chosen date. */
-function cardOptions(v=$('bCard').value){const s=$('bDate').value;setOpts($('bCard'),'<option value="">Choose a card</option>'+cards.map(c=>{const x=ok(s)?check(c,s,ed.id):{n:null};return`<option value="${esc(c.id)}">${esc(nm(c)+(x.n===null?'':', '+(x.short||x.n+' left')))}</option>`}).join(''),v)}
+function cardOptions(v=$('bCard').value){const s=$('bDate').value;const x=cards.map(c=>[c,ok(s)?check(c,s,ed.id):{n:null}]),o=l=>l.map(([c,y])=>`<option value="${esc(c.id)}">${esc(nm(c)+(y.n===null?'':', '+(y.short||y.n+' left')))}</option>`).join(''),no=x.filter(y=>y[1].n===0);
+ setOpts($('bCard'),'<option value="">Choose a card</option>'+o(x.filter(y=>y[1].n!==0))+(no.length?`<optgroup label="Not available on this date">${o(no)}</optgroup>`:''),v)}
 function draw(){const has=gotC&&gotB&&cards.length>0,ready=gotC&&gotB;
  by={};for(const b of books)(by[b.cardId]??=[]).push(b);
  view=VIEWS[location.hash.slice(1)]?location.hash.slice(1):'dashboard';
  for(const a of document.querySelectorAll('nav a'))a.hash==='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
  $('vEmpty').hidden=has;$('addB').hidden=!has||!canWrite;$('firstC').hidden=!ready||!canWrite;for(const k in VIEWS)$(VIEWS[k]).hidden=!has||k!==view;status();
  if(!has){$('emptyT').textContent=dead?'Your bookings are not available here':ready?'Start with your golf cards':'Loading your bookings…';$('emptyP').textContent=dead?'Open this page while signed in to Claude.':ready?(canWrite?'Add each card and how many bookings it allows. Then log your games and the counts update by themselves.':'No cards have been added yet.'):'';return}
- filters();({dashboard:drawDash,calendar:drawCal,bookings:drawList,cards:drawCards})[view]();if(ed.type==='b'){cardOptions();hint()}}
+ filters();({dashboard:drawDash,calendar:drawCal,bookings:drawList,cards:drawCards})[view]();if(ed.type==='b'){cardOptions();hint()}if(info)drawInfo()}
 function hint(){
  $('stillL').hidden=!$('bOff').checked;const c=card($('bCard').value),s=$('bDate').value,h=$('bHint');h.className='hint';if(!c||!ok(s)){h.textContent='';return}
  const n=$('bOff').checked&&!$('bStill').checked?0:+$('bUses').value,o=left(c,s,ed.id,n),ks=limits(c),over=ks.filter(k=>o[k].left<0),q=n?check(c,s,ed.id):{};
  if(over.length&&n){h.className='warn';h.textContent=`This goes over the ${over.map(k=>k+'ly').join(' and ')} limit on ${nm(c)}. You can still save it.`}
  else if(q.n===0&&q.short!=='0 left'){h.className='warn';h.textContent=`${nm(c)}: ${q.why}. You can still save it.`}
  else h.textContent=ks.length?'Left after this: '+ks.map(k=>Math.max(0,o[k].left)+' that '+k).join(', ')+'.':''}
-const F={b:['bCard','bCourse','bDate','bTime','bWho','bUses','bNotes','bOff','bStill'],c:['cName','cWho','cW','cM','cQ','cWs','cQs','cAct','cGap']};
+const F={b:['bCard','bCourse','bDate','bTime','bWho','bUses','bNotes','bOff','bStill','bOther'],c:['cName','cWho','cW','cM','cQ','cWs','cQs','cAct','cGap']};
 const val=e=>e.type==='checkbox'?e.checked:e.value,put=(i,v)=>{const e=$(i);if(e.type==='checkbox')e.checked=!!v;else e.value=v??''};
 const disarm=()=>{for(const i of['bDel','cDel']){$(i).textContent='Delete';$(i)._a=0}};
 function openForm(type,id,vals,preset={}){
  const x=id&&(type==='b'?books:cards).find(x=>x.id===id);if(id&&!x&&!vals)return;
  ed={type,id:id||null};disarm();
  if(type==='b'){const v=x||{};
-  const d=vals||[v.cardId??(preset.card||''),v.course,v.date??(preset.date||''),v.time,v.player,String(v.uses||1),v.notes,v.cancelled,v.stillCounts];
-  put('bDate',d[2]);cardOptions(d[0]);F.b.forEach((i,n)=>put(i,d[n]));$('dBt').textContent=id?'Edit booking':'Add booking';$('bDel').hidden=!id;$('bErr').textContent='';hint();if(!$('dB').open)$('dB').showModal()}
+  const d=vals||[v.cardId??(preset.card||''),v.course,v.date??(preset.date||''),v.time,v.player,String(v.uses||1),v.notes,v.cancelled,v.stillCounts,''];
+  put('bDate',d[2]);cardOptions(d[0]);courseOptions(d[1]||'');F.b.forEach((i,n)=>i!=='bCourse'&&put(i,d[n]));otherBox();$('dBt').textContent=id?'Edit booking':'Add booking';$('bDel').hidden=!id;$('bErr').textContent='';hint();if(!$('dB').open)$('dB').showModal()}
  else{const v=x||{};const d=vals||[v.name,v.holder,v.week,v.month,v.quarter,String(v.weekStart??1),String(v.quarterStart??1),v.maxActive,v.gapDays];
   F.c.forEach((i,n)=>put(i,d[n]));swap();$('dCt').textContent=id?'Edit card':'Add card';$('cDel').hidden=!id;$('cErr').textContent='';if(!$('dC').open)$('dC').showModal()}}
 function closeForm(){$('dB').close();$('dC').close();ed={type:null,id:null}}
 for(const i of['dB','dC'])$(i).addEventListener('close',()=>{if(!$('dB').open&&!$('dC').open)ed={type:null,id:null}});
-function why(e){if(e?.code==='invalid_argument'){return'This was not saved. You may only have view access: ask the owner to make you an Editor.'}if(e?.code==='quota_exceeded')return'This was not saved because storage is full.';if(['revoked','not_granted','capability_disabled'].includes(e?.code))return'This was not saved: the page lost its connection. Reopen it and try again.';return'This was not saved. Check your connection and try again.'}
+function why(e){if(e?.code==='invalid_argument'){return'This was not saved. Ask the person who shared this page to check that you are still on the list of people.'}if(e?.code==='quota_exceeded')return'This was not saved because storage is full.';if(['revoked','not_granted','capability_disabled'].includes(e?.code))return'This was not saved: the page lost its connection. Reopen it and try again.';return'This was not saved. Check your connection and try again.'}
 let busy=false;
 async function write(btn,err,fn){if(busy||!db)return false;busy=true;btn.disabled=true;$(err).textContent='';try{await fn();return true}catch(e){$(err).textContent=why(e);return false}finally{busy=false;btn.disabled=false}}
 let timer;function toast(msg,undo){clearTimeout(timer);$('tMsg').textContent=msg;$('undo').hidden=!undo;$('undo').onclick=async()=>{$('toast').hidden=true;try{await undo()}catch(e){toast(why(e))}};$('toast').hidden=false;timer=setTimeout(()=>$('toast').hidden=true,undo?9000:4000)}
 
-$('fB').onsubmit=async e=>{e.preventDefault();const course=$('bCourse').value.trim(),date=$('bDate').value,cardId=$('bCard').value;
- if(!cardId||!course||!ok(date)){$('bErr').textContent=!cardId?'Choose a card.':!course?'Enter the golf course.':'Choose the date of play.';$(!cardId?'bCard':!course?'bCourse':'bDate').focus();return}
+$('fB').onsubmit=async e=>{e.preventDefault();const course=courseVal(),date=$('bDate').value,cardId=$('bCard').value;
+ if(!cardId||!course||!ok(date)){$('bErr').textContent=!cardId?'Choose a card.':!course?'Choose the golf course.':'Choose the date of play.';$(!cardId?'bCard':!course?($('otherL').hidden?'bCourse':'bOther'):'bDate').focus();return}
  const id=ed.id,off=$('bOff').checked,data={cardId,course,date,time:$('bTime').value,player:$('bWho').value.trim(),uses:+$('bUses').value||1,notes:$('bNotes').value.trim(),cancelled:off,stillCounts:off&&$('bStill').checked,savedAt:Date.now()};
- const col=db.collection('bookings');if(await write($('bSave'),'bErr',()=>(id?col.doc(id):col.doc()).set(data))){closeForm();sel=date;calM=date.slice(0,8)+'01';when=date<today()?'past':'up';draw();toast(id?'Booking updated':'Booking added')}};
+ const col=db.collection('bookings');if(await write($('bSave'),'bErr',()=>(id?col.doc(id):col.doc()).set(data))){closeForm();calM=date.slice(0,8)+'01';when=date<today()?'past':'up';draw();toast(id?'Booking updated':'Booking added')}};
 $('fC').onsubmit=async e=>{e.preventDefault();const name=$('cName').value.trim();if(!name){$('cErr').textContent='Enter a name for the card.';$('cName').focus();return}
  const v={};for(const [i,k] of [['cW','week'],['cM','month'],['cQ','quarter'],['cGap','gapDays']]){const r=$(i).value.trim();if(r===''&&!$(i).validity.badInput){v[k]=null;continue}const n=Number(r);if($('cAct').checked&&k!=='gapDays'&&!(r!==''&&Number.isInteger(n)&&n>=0&&n<=999)){v[k]=null;continue}if(r===''||!Number.isInteger(n)||n<0||n>(k==='gapDays'?90:999)){$('cErr').textContent=k==='gapDays'?'Enter the days between games as a whole number up to 90, or leave it blank.':`Enter a whole number for the ${k} limit, or leave it blank.`;$(i).focus();return}v[k]=n}
  const id=ed.id,old=cards.find(c=>c.id===id),data={name,holder:$('cWho').value.trim(),...v,maxActive:$('cAct').checked?1:null,weekStart:+$('cWs').value,quarterStart:+$('cQs').value,createdAt:old?.createdAt||Date.now()};
@@ -258,27 +263,30 @@ function swap(){$('perBox').hidden=$('wkBox').hidden=$('cAct').checked}
 const keep=()=>{const y=scrollY;draw();scrollTo(0,y)};
 /* Redrawing replaces the pressed button, so give focus back to its replacement. */
 const refocus=q=>document.querySelector(q)?.focus({preventScroll:true});
-$('mPrev').onclick=()=>{dash=addM(dash,-1);keep()};$('mNext').onclick=()=>{dash=addM(dash,1);keep()};$('mNow').onclick=()=>{dash=M(today());q0=Q(dash);keep()};
-$('qPrev').onclick=()=>{q0=addM(q0,-3);keep()};$('qNext').onclick=()=>{q0=addM(q0,3);keep()};
-const step=n=>{calM=addM(calM,mode==='y'?12*n:n);keep()};$('cPrev').onclick=()=>step(-1);$('cNext').onclick=()=>step(1);$('cNow').onclick=()=>{sel=today();calM=M(sel);keep()};
+$('mPrev').onclick=()=>{dash=addM(dash,-1);keep()};$('mNext').onclick=()=>{dash=addM(dash,1);keep()};$('mNow').onclick=()=>{dash=M(today());keep()};
+$('allC').onclick=()=>{allC=!allC;keep()};
+const step=n=>{calM=addM(calM,mode==='y'?12*n:n);keep()};$('cPrev').onclick=()=>step(-1);$('cNext').onclick=()=>step(1);$('cNow').onclick=()=>{calM=M(today());keep()};
 $('sM').onclick=()=>{mode='m';draw()};$('sY').onclick=()=>{mode='y';draw()};
 for(const i of['fCal','fList'])$(i).onchange=e=>{flt=e.target.value;shown=40;keep()};
 $('tUp').onclick=()=>{when='up';shown=40;draw()};$('tPast').onclick=()=>{when='past';shown=40;draw()};$('more').onclick=()=>{shown+=40;keep()};
 addEventListener('hashchange',()=>{draw();scrollTo(0,0)});
-$('addB').onclick=()=>openForm('b',null,null,view==='calendar'&&mode==='m'?{date:sel}:{});$('addC').onclick=$('firstC').onclick=()=>openForm('c');$('bClose').onclick=$('cClose').onclick=closeForm;
-document.addEventListener('click',e=>{const x=e.target.closest('[data-book],[data-card],[data-day],[data-month],[data-dash],[data-use]');if(!x)return;const d=x.dataset;
- if(d.book)openForm('b',d.book);else if(d.card)openForm('c',d.card);else if(d.use!==undefined)openForm('b',null,null,{date:sel,card:d.use});
- else if(d.month){calM=d.month;mode='m';draw();scrollTo(0,0)}else if(d.dash){dash=d.dash;keep();refocus(`[data-dash="${d.dash}"]`)}
- else{sel=d.day;keep();refocus(`[data-day="${d.day}"]`);if($('side').getBoundingClientRect().top>innerHeight-160)$('side').scrollIntoView({block:'center'})}});
+$('addB').onclick=()=>openForm('b');$('addC').onclick=$('firstC').onclick=()=>openForm('c');$('bClose').onclick=$('cClose').onclick=closeForm;
+document.addEventListener('click',e=>{const x=e.target.closest('[data-q],[data-goto],[data-book],[data-card],[data-day],[data-month],[data-info]');if(!x)return;const d=x.dataset;
+ if(d.q){const t=M(today());dash=Q(t)===d.q?t:d.q;keep();refocus(`[data-q="${d.q}"]`)}else if(d.goto){flt='c:'+d.goto;mode='m';calM=dash;location.hash='calendar'}else if(d.book)openForm('b',d.book);else if(d.card)openForm('c',d.card);else if(d.info){info=d.info;drawInfo();$('dD').showModal()}
+ else if(d.month){calM=d.month;mode='m';draw();scrollTo(0,0)} else bookDay(d.day)});
 $('cl').addEventListener('change',async e=>{const t=e.target,id=t.dataset.act||t.dataset.gap;if(!id)return;const q=t.dataset.act?'act':'gap',d=q==='act'?{maxActive:t.checked?1:null}:{gapDays:+t.value||null};t.disabled=true;
  try{await db.collection('cards').doc(id).update(d)}catch(x){toast(why(x))}keep();refocus(`[data-${q}="${CSS.escape(id)}"]`)});
 $('cAct').addEventListener('change',swap);
+const bookDay=date=>openForm('b',null,null,{date,card:flt[0]==='c'?flt.slice(2):''});
+$('dD').addEventListener('close',()=>info=null);$('dClose').onclick=()=>$('dD').close();
+$('dEdit').onclick=()=>{const id=info;$('dD').close();openForm('b',id)};$('dMore').onclick=()=>{const b=books.find(b=>b.id===info);$('dD').close();if(b)bookDay(b.date)};
+$('bCourse').addEventListener('change',()=>{otherBox();if(!$('otherL').hidden)$('bOther').focus()});
 $('fB').addEventListener('input',e=>{if(e.target.id==='bDate')cardOptions();hint()});
 /* A page left open overnight moves on to the new day. */
-let day=today();const roll=()=>{const t=today();if(t!==day){if(sel===day)sel=t;if(dash===M(day))dash=M(t);day=t;keep()}};setInterval(roll,60000);document.addEventListener('visibilitychange',roll);
+let day=today();const roll=()=>{const t=today();if(t!==day){if(dash===M(day))dash=M(t);day=t;keep()}};setInterval(roll,60000);document.addEventListener('visibilitychange',roll);
 const clean=s=>({...s.data(),id:s.id});
 async function start(st){
- if(st?.ui)({dash,q0,calM,sel,mode,flt,when}={dash,q0,calM,sel,mode,flt,when,...st.ui});
+ if(st?.ui)({dash,allC,calM,mode,flt,when}={dash,allC,calM,mode,flt,when,...st.ui});
  draw();const wait=setTimeout(()=>{late=true;status()},10000);
  const fail=()=>{clearTimeout(wait);late=false;dead=gotC&&gotB?'Live updates stopped. Reopen the page to see the latest.':'The saved bookings could not be loaded. Reopen the page to try again.';keep()};
  db=await(window.claude?.use?.('db')??null);
@@ -290,9 +298,10 @@ async function start(st){
   if(s.metadata.fromCache&&s.empty&&!(k==='c'?gotC:gotB))return;
   if(k==='c'){cards=s.docs.map(clean).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));gotC=true}else{books=s.docs.map(clean).filter(b=>ok(b.date));gotB=true}
   keep();if(gotC&&gotB&&!restored){restored=true;if(st?.ed?.type)openForm(st.ed.type,st.ed.id,st.vals)}};
+ db.collection('courses').onSnapshot(s=>{courses=s.docs.map(d=>d.data().name).filter(n=>typeof n==='string'&&n.trim());keep()},()=>{});
  db.collection('cards').onSnapshot(s=>got('c',s),fail);db.collection('bookings').onSnapshot(s=>got('b',s),fail)}
 const hot=window.claude?.hot;
-hot?.snapshot?.(()=>({ed,vals:ed.type?F[ed.type].map(i=>val($(i))):null,ui:{dash,q0,calM,sel,mode,flt,when}}));
+hot?.snapshot?.(()=>({ed,vals:ed.type?F[ed.type].map(i=>val($(i))):null,ui:{dash,allC,calM,mode,flt,when}}));
 if(hot?.ready)hot.ready(start);else start(hot?.data??{});
 }
 </script></body></html>

@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Replace OWNER_EMAIL with the Google address of the person who manages access.
+    function email() { return request.auth.token.email.lower(); }
+    function verified() { return request.auth != null && request.auth.token.email_verified == true; }
+    function owner() { return verified() && email() == 'OWNER_EMAIL'; }
+    function member() {
+      return owner() || (verified() && exists(/databases/$(database)/documents/members/$(email())));
+    }
+
+    // People who may use the app. Only the owner can add or remove them.
+    match /members/{address} {
+      allow get: if verified() && email() == address;
+      allow read: if member();
+      allow write: if owner();
+    }
+    // The app reads this to find out whether the signed-in person is the owner.
+    match /meta/owner { allow get: if owner(); }
+
+    match /cards/{id} { allow read, write: if member(); }
+    match /bookings/{id} { allow read, write: if member(); }
+    match /courses/{id} { allow read, write: if member(); }
+  }
+}
